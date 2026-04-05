@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Countdown</title>
+    <meta name="description" content="A beautiful birthday countdown until midnight.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="party-background" id="party-background">
+        <svg class="bunting" width="100%" height="100">
+            <defs>
+                <pattern id="buntingPattern" x="0" y="0" width="240" height="100" patternUnits="userSpaceOnUse">
+                    <path d="M0,10 Q120,35 240,10" stroke="rgba(255,255,255,0.4)" stroke-width="2" fill="none"/>
+                    <polygon points="20,14 40,65 60,18" fill="#ff4fac"/>
+                    <polygon points="70,22 90,80 110,26" fill="#00f2fe"/>
+                    <polygon points="130,26 150,80 170,22" fill="#f8b500"/>
+                    <polygon points="180,18 200,65 220,14" fill="#a18cd1"/>
+                </pattern>
+            </defs>
+            <rect x="0" y="0" width="100%" height="100" fill="url(#buntingPattern)"/>
+        </svg>
+    </div>
+    <div class="container" id="main-container">
+        <div class="card active" id="countdown-card">
+            <h1>Birthday Countdown</h1>
+            <p class="subtitle">Waiting for midnight...</p>
+            <div class="time-blocks">
+                <div class="time-block">
+                    <span class="number" id="hours">00</span>
+                    <span class="label">Hours</span>
+                </div>
+                <div class="time-block">
+                    <span class="number" id="minutes">00</span>
+                    <span class="label">Minutes</span>
+                </div>
+                <div class="time-block">
+                    <span class="number" id="seconds">00</span>
+                    <span class="label">Seconds</span>
+                </div>
+            </div>
+        </div>
+        <div class="card" id="wish-card">
+            <h1 class="glow">Happy Birthday! 🎉</h1>
+            <p class="wish-text">Make a little wish, your special day begins now!</p>
+            <div class="cake-container">
+                🎂
+            </div>
+            <button class="wish-btn" onclick="makeWish()">Make a Wish ✨</button>
+        </div>
+    </div>
+    
+    <!-- Canvas for confetti -->
+    <canvas id="confetti-canvas"></canvas>
+    
+    <script src="script.js"></script>
+</body>
+</html>
